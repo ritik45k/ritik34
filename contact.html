@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PrimeCar Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #ff8c00;
+            --accent-light: #ffa500;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --bg-dark: #000000;
+            --border: #333333;
+            --success: #ff8c00;
+            --warning: #ff6b6b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* ====== PAGE HEADER ====== */
+        .page-header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ====== BUSY SEASON ALERT ====== */
+        .busy-season-alert {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.15) 0%, rgba(255, 140, 0, 0.15) 100%);
+            border: 2px solid var(--warning);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            animation: slideInDown 0.5s ease;
+        }
+
+        .alert-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .alert-content h3 {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .alert-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== CONTACT HERO SECTION ====== */
+        .contact-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-reasons {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-reasons li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .hero-reasons li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .hero-image {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .image-card {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.2);
+        }
+
+        .image-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ====== CONTACT METHODS ====== */
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.2);
+        }
+
+        .contact-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            gap: 1.2rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 200, 100, 0.2);
+            color: #00c864;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.busy {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--warning);
+        }
+
+        /* ====== LOCATION SECTION ====== */
+        .location-section {
+            margin-bottom: 4rem;
+        }
+
+        .location-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .location-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .detail-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        .detail-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .business-hours {
+            background: rgba(255, 140, 0, 0.1);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .business-hours h4 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .hours-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* ====== CONTACT FORM ====== */
+        .form-section {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05) 0%, rgba(255, 165, 0, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .contact-form.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form textarea {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ====== ALTERNATIVE CONTACT OPTIONS ====== */
+        .alternative-contact {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .alternative-contact h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .alternative-contact p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .option-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-card .btn {
+            width: 100%;
+        }
+
+        /* ====== SOCIAL MEDIA ====== */
+        .social-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .social-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+        }
+
+        /* ====== LIVE CHAT WIDGET ====== */
+        .live-chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+
+        .chat-bubble {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .chat-bubble:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            max-height: 500px;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            padding: 1.5rem;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .message.bot .message-content {
+            background: rgba(255, 140, 0, 0.2);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .message.user .message-content {
+            background: var(--accent);
+            color: white;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .chat-input input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .chat-input button {
+            padding: 0.8rem 1rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            background: var(--accent-light);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--primary);
+            border-top: 2px solid var(--accent);
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 5rem;
+        }
+
+        /* ====== SUCCESS MESSAGE ====== */
+        .success-message {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 8px;
+            animation: slideInRight 0.4s ease;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1024px) {
+            .contact-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-image {
+                grid-template-columns: 1fr;
+            }
+
+            .busy-season-alert {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .alert-icon {
+                font-size: 2rem;
+            }
+
+            .form-section {
+                padding: 2rem;
+            }
+
+            .live-chat-widget {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .chat-window {
+                width: 90vw;
+                max-width: 400px;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='car_rental.html'">PrimeCar</div>
+            <nav>
+                <a href="car_rental.html">Home</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="about1.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-subtitle">We're here to help! Get in touch with us for inquiries, bookings, or any questions about our premium car rental services.</p>
+        </section>
+
+        <!-- BUSY SEASON ALERT -->
+        <div class="busy-season-alert" id="busy-alert" style="display: none;">
+            <div class="alert-icon">⏱️</div>
+            <div class="alert-content">
+                <h3>High Demand Season</h3>
+                <p>We're experiencing high volume requests. Expected response time: 2-4 hours. For immediate assistance, please use our Live Chat feature or call us directly!</p>
+            </div>
+        </div>
+
+        <!-- CONTACT HERO SECTION -->
+        <section class="contact-hero">
+            <div class="hero-content">
+                <h2>Why Should You Contact Us?</h2>
+                <p>At PrimeCar, we believe in exceptional customer service. Whether you're planning your next road trip or need specific vehicle information, our team is ready to assist you.</p>
+                
+                <ul class="hero-reasons">
+                    <li>Get expert recommendations for your travel needs</li>
+                    <li>Access exclusive deals and special promotions</li>
+                    <li>Clarify booking terms and insurance options</li>
+                    <li>Resolve any concerns with professional support</li>
+                    <li>Customize your rental experience</li>
+                    <li>Get 24/7 roadside assistance information</li>
+                </ul>
+            </div>
+
+            <div class="hero-image">
+                <div class="image-card">
+                    <div class="image-icon">🎯</div>
+                    <h3>Expert Guidance</h3>
+                    <p>Get personalized recommendations from our experienced team</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-icon">⚡</div>
+                    <h3>Quick Assistance</h3>
+                    <p>Fast response times and efficient problem solving</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-icon">💼</div>
+                    <h3>Professional Service</h3>
+                    <p>Dedicated support for all your rental needs</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-icon">🌟</div>
+                    <h3>Special Offers</h3>
+                    <p>Exclusive deals available through direct contact</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT METHODS -->
+        <section id="contact">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem;">Ways to Reach Us</h2>
+                <p style="color: var(--text-secondary); font-size: 1.05rem;">Multiple channels available for your convenience</p>
+            </div>
+
+            <div class="contact-methods">
+                <!-- EMAIL CONTACT -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">📧</div>
+                    <h3>Email Support</h3>
+                    <p>Send us your inquiries anytime. We typically respond within 2-4 hours during business hours.</p>
+                    <div class="contact-info">
+                        <a href="/cdn-cgi/l/email-protection#d8b1b6beb798a8aab1b5bdbbb9aaf6bbb7b5" class="contact-link">
+                            <span>💬</span> <span class="__cf_email__" data-cfemail="462f2820290636342f2b232527346825292b">[email&#160;protected]</span>
+                        </a>
+                        <a href="/cdn-cgi/l/email-protection#9efcf1f1f5f7f0f9eddeeeecf7f3fbfdffecb0fdf1f3" class="contact-link">
+                            <span>📅</span> <span class="__cf_email__" data-cfemail="2d4f42424644434a5e6d5d5f4440484e4c5f034e4240">[email&#160;protected]</span>
+                        </a>
+                        <a href="/cdn-cgi/l/email-protection#50232520203f2224102022393d353331227e333f3d" class="contact-link">
+                            <span>🆘</span> <span class="__cf_email__" data-cfemail="285b5d5858475a5c68585a41454d4b495a064b4745">[email&#160;protected]</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PHONE CONTACT -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">📱</div>
+                    <h3>Phone Support</h3>
+                    <p>Call us directly for immediate assistance. Our team is available 24/7 for emergency support.</p>
+                    <div class="contact-info">
+                        <a href="tel:+919876543210" class="contact-link">
+                            <span>☎️</span> +91 98765 43210
+                        </a>
+                        <a href="tel:+919876543220" class="contact-link">
+                            <span>📞</span> +91 98765 43220
+                        </a>
+                        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
+                            Mon-Fri: 9AM-6PM | Sat: 10AM-4PM | Sun: Emergency Only
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">📍</div>
+                    <h3>Visit Our Office</h3>
+                    <p>Come meet our team in person. We have a customer service center with free refreshments.</p>
+                    <div class="contact-info">
+                        <div style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                            <strong>PrimeCar Rental Headquarters</strong><br>
+                            123 Transport Road, Sangam Nagar<br>
+                            Prayagraj, Uttar Pradesh 211001<br>
+                            India
+                        </div>
+                        <a href="#location" class="contact-link" style="margin-top: 1rem;">
+                            <span>🗺️</span> View on Map
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION SECTION -->
+        <section class="location-section" id="location">
+            <h2 class="location-title">Our Prayagraj Office</h2>
+            <div class="location-grid">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-placeholder-icon">🗺️</div>
+                        <h3>Prayagraj Office Location</h3>
+                        <p>123 Transport Road, Sangam Nagar</p>
+                        <p style="color: var(--accent); margin-top: 1rem; font-weight: 600;">📍 Lat: 25.4358, Long: 81.8463</p>
+                    </div>
+                </div>
+
+                <div class="location-info">
+                    <h3>Prayagraj Service Center</h3>
+                    <div class="location-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">🏢</div>
+                            <div class="detail-content">
+                                <h4>Office Address</h4>
+                                <p>123 Transport Road, Sangam Nagar<br>Prayagraj, Uttar Pradesh 211001, India</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">📱</div>
+                            <div class="detail-content">
+                                <h4>Direct Line</h4>
+                                <p><a href="tel:+919876543210" style="color: var(--accent); text-decoration: none;">+91 98765 43210</a></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">📧</div>
+                            <div class="detail-content">
+                                <h4>Email</h4>
+                                <p><a href="/cdn-cgi/l/email-protection#4b3b392a322a2c392a210b3b3922262e282a3965282426" style="color: var(--accent); text-decoration: none;"><span class="__cf_email__" data-cfemail="bacac8dbc3dbddc8dbd0facac8d3d7dfd9dbc894d9d5d7">[email&#160;protected]</span></a></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">🚗</div>
+                            <div class="detail-content">
+                                <h4>Parking & Facilities</h4>
+                                <p>Free parking available • Rest room facilities • Refreshments counter</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="business-hours">
+                        <h4>📅 Business Hours</h4>
+                        <ul class="hours-list">
+                            <li>
+                                <strong>Monday - Friday:</strong>
+                                <span>9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <strong>Saturday:</strong>
+                                <span>10:00 AM - 4:00 PM</span>
+                            </li>
+                            <li>
+                                <strong>Sunday:</strong>
+                                <span>Closed (Emergency: Call)</span>
+                            </li>
+                            <li>
+                                <strong>Public Holidays:</strong>
+                                <span>By Appointment Only</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT FORM -->
+        <section class="form-section">
+            <h2 class="form-title">Send Us a Message</h2>
+            <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible</p>
+            
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="subject" required placeholder="How can we help?">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Inquiry Category</label>
+                    <select id="category" name="category">
+                        <option value="">Select a category</option>
+                        <option value="booking">Booking Inquiry</option>
+                        <option value="vehicle">Vehicle Information</option>
+                        <option value="pricing">Pricing & Offers</option>
+                        <option value="support">Technical Support</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Please share your inquiry or feedback..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Send Message</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ALTERNATIVE CONTACT OPTIONS -->
+        <section class="alternative-contact">
+            <h3>Can't Wait? Try These Options</h3>
+            <p>We understand that sometimes you need help right away. Here are faster ways to connect with us:</p>
+            
+            <div class="contact-options">
+                <div class="option-card">
+                    <div class="option-icon">💬</div>
+                    <h4>Live Chat</h4>
+                    <p>Start an instant conversation with our support team. Fastest response time!</p>
+                    <button class="btn" onclick="openLiveChat()">Open Live Chat</button>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-icon">📲</div>
+                    <h4>WhatsApp</h4>
+                    <p>Message us on WhatsApp for quick responses and real-time updates.</p>
+                    <a href="https://wa.me/919876543210" target="_blank" class="btn">Chat on WhatsApp</a>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-icon">☎️</div>
+                    <h4>Call Now</h4>
+                    <p>Speak directly with our team for immediate assistance 24/7.</p>
+                    <a href="tel:+919876543210" class="btn">Call Us Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL MEDIA -->
+        <section class="social-section">
+            <h2 class="social-title">Follow Us On Social Media</h2>
+            <p class="social-description">Stay updated with the latest offers, tips, and news from PrimeCar</p>
+            
+            <div class="social-links">
+                <a href="https://facebook.com/primecar" target="_blank" class="social-link" title="Facebook">f</a>
+                <a href="https://instagram.com/primecar" target="_blank" class="social-link" title="Instagram">📷</a>
+                <a href="https://twitter.com/primecar" target="_blank" class="social-link" title="Twitter">𝕏</a>
+                <a href="https://youtube.com/@primecar" target="_blank" class="social-link" title="YouTube">▶️</a>
+                <a href="https://linkedin.com/company/primecar" target="_blank" class="social-link" title="LinkedIn">in</a>
+                <a href="https://tiktok.com/@primecar" target="_blank" class="social-link" title="TikTok">♪</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- LIVE CHAT WIDGET -->
+    <div class="live-chat-widget">
+        <button class="chat-bubble" onclick="openLiveChat()" title="Open Live Chat">💬</button>
+        
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div>
+                    <div style="font-size: 0.9rem;">PrimeCar Support</div>
+                    <div style="font-size: 0.7rem; opacity: 0.9;">Typically replies instantly</div>
+                </div>
+                <button class="close-chat" onclick="closeLiveChat()">×</button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        👋 Hi there! How can we assist you today?
+                    </div>
+                </div>
+                <div class="message bot">
+                    <div class="message-content">
+                        We're here to help with bookings, vehicle info, or any questions!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="handleChatInput(event)">
+                <button onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 PrimeCar Rentals. Excellence in Every Journey.</p>
+        <p>Premium vehicle rentals • Prayagraj, Uttar Pradesh, India</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Check if it's busy season (example: peak hours or specific dates)
+        function checkBusySeason() {
+            const hour = new Date().getHours();
+            const day = new Date().getDay();
+            
+            // Busy season: Weekdays 9-11 AM, 1-3 PM, 5-7 PM or any Friday-Sunday
+            const isBusyHour = (hour >= 9 && hour <= 11) || (hour >= 13 && hour <= 15) || (hour >= 17 && hour <= 19);
+            const isWeekend = day === 0 || day === 5 || day === 6;
+            
+            if (isBusyHour || isWeekend) {
+                document.getElementById('busy-alert').style.display = 'flex';
+            }
+        }
+
+        // FORM HANDLING
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                category: document.getElementById('category').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            console.log('Form Data:', formData);
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">✓</span>
+                    <div>
+                        <strong>Message Sent Successfully!</strong>
+                        <p style="font-size: 0.85rem; opacity: 0.9;">We'll get back to you within 2-4 hours</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successMsg);
+
+            // Reset form
+            event.target.reset();
+
+            setTimeout(() => successMsg.remove(), 5000);
+        }
+
+        // LIVE CHAT FUNCTIONALITY
+        function openLiveChat() {
+            document.getElementById('chat-window').classList.add('active');
+        }
+
+        function closeLiveChat() {
+            document.getElementById('chat-window').classList.remove('active');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chat-messages');
+
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = `<div class="message-content">${message}</div>`;
+            messagesContainer.appendChild(userMsg);
+
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Simulated bot response
+            setTimeout(() => {
+                const responses = [
+                    'Great question! Let me help you with that.',
+                    'Thanks for reaching out. Our team will assist you shortly.',
+                    'I understand. Can you provide more details?',
+                    'That\'s a common question. Let me get more information for you.',
+                    'Perfect! I\'ll connect you with a specialist.'
+                ];
+
+                const botMsg = document.createElement('div');
+       

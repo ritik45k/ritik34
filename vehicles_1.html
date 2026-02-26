@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles - PrimeCar Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #ff8c00;
+            --accent-light: #ffa500;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --bg-dark: #000000;
+            --border: #333333;
+            --success: #ff8c00;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* ====== PAGE HEADER ====== */
+        .page-header {
+            text-align: center;
+            padding: 4rem 0 3rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ====== MAIN LAYOUT ====== */
+        .vehicles-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        /* ====== SIDEBAR FILTERS ====== */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05) 0%, rgba(255, 165, 0, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .filter-option label {
+            margin-left: 0.8rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            flex: 1;
+        }
+
+        .filter-option input:checked + label {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .filter-option:hover label {
+            color: var(--text-primary);
+        }
+
+        .price-range {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .price-input {
+            width: 60px;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn-clear {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .filter-btn-clear:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ====== VEHICLES GRID ====== */
+        .vehicles-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vehicles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vehicles-count {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .sort-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .sort-select {
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 140, 0, 0.1);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .vehicles-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        /* ====== VEHICLE CARD ====== */
+        .vehicle-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .vehicles-grid.list-view .vehicle-card {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: auto;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.25);
+        }
+
+        .vehicle-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vehicles-grid.list-view .vehicle-image {
+            height: 100%;
+            min-height: 200px;
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .vehicle-badge.popular {
+            background: var(--accent);
+        }
+
+        .vehicle-badge.sale {
+            background: #ff4444;
+        }
+
+        .vehicle-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vehicle-header {
+            margin-bottom: 1rem;
+        }
+
+        .vehicle-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .vehicle-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .vehicle-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--accent);
+        }
+
+        .vehicle-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vehicles-grid.list-view .vehicle-specs {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .spec-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .vehicle-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .vehicle-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .vehicle-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-period {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .vehicle-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ====== EMPTY STATE ====== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        /* ====== PAGINATION ====== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .pagination button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .pagination button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ====== MODAL ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--primary);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 90%;
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--accent);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--primary);
+            border-top: 2px solid var(--accent);
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 5rem;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1024px) {
+            .vehicles-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicles-grid.list-view .vehicle-card {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicles-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .vehicle-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .vehicle-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .vehicle-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .success-message {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 8px;
+            animation: slideInRight 0.4s ease;
+            z-index: 2000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='car_rental.html'">PrimeCar</div>
+            <nav>
+                <a href="car_rental.html">Home</a>
+                <a href="vehicles_1.html">Vehicles</a>
+                <a href="about1.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1 class="page-title">Our Vehicle Fleet</h1>
+            <p class="page-subtitle">Explore our premium collection of vehicles for every need and budget</p>
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <div class="vehicles-container">
+            <!-- SIDEBAR FILTERS -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <div class="filter-title">📁 Categories</div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="sedan" value="Sedan" onchange="applyFilters()">
+                        <label for="sedan">Sedan</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="suv" value="SUV" onchange="applyFilters()">
+                        <label for="suv">SUV</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="sports" value="Sports" onchange="applyFilters()">
+                        <label for="sports">Sports</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="luxury" value="Luxury" onchange="applyFilters()">
+                        <label for="luxury">Luxury</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="van" value="Van" onchange="applyFilters()">
+                        <label for="van">Van</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">💰 Price Range</div>
+                    <div class="price-range">
+                        <input type="number" id="min-price" class="price-input" placeholder="Min" onchange="applyFilters()">
+                        <span>-</span>
+                        <input type="number" id="max-price" class="price-input" placeholder="Max" onchange="applyFilters()">
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">⚙️ Transmission</div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="auto" value="Auto" onchange="applyFilters()">
+                        <label for="auto">Automatic</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="manual" value="Manual" onchange="applyFilters()">
+                        <label for="manual">Manual</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">⛽ Fuel Type</div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="petrol" value="Petrol" onchange="applyFilters()">
+                        <label for="petrol">Petrol</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="diesel" value="Diesel" onchange="applyFilters()">
+                        <label for="diesel">Diesel</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="electric" value="Electric" onchange="applyFilters()">
+                        <label for="electric">Electric</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="hybrid" value="Hybrid" onchange="applyFilters()">
+                        <label for="hybrid">Hybrid</label>
+                    </div>
+                </div>
+
+                <button class="filter-btn-clear" onclick="clearFilters()">Clear All Filters</button>
+            </aside>
+
+            <!-- VEHICLES CONTENT -->
+            <div class="vehicles-content">
+                <!-- HEADER WITH SORTING AND LAYOUT TOGGLE -->
+                <div class="vehicles-header">
+                    <div class="vehicles-count">
+                        Showing <strong id="vehicle-count">0</strong> vehicles
+                    </div>
+                    <div class="sort-container">
+                        <select class="sort-select" id="sort" onchange="applySort()">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                        </select>
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="toggleView('grid')" title="Grid View">⊟</button>
+                            <button class="view-btn" onclick="toggleView('list')" title="List View">☰</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VEHICLES GRID -->
+                <div class="vehicles-grid" id="vehicles-grid">
+                    <!-- Vehicles will be dynamically inserted here -->
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-state-icon">🔍</div>
+                    <h3>No vehicles found</h3>
+                    <p>Try adjusting your filters or clearing your search</p>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination buttons will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 PrimeCar Rentals. Premium vehicle rentals at your fingertips.</p>
+        <p>Quality • Trust • Excellence</p>
+    </footer>
+
+    <!-- VEHICLE DETAILS MODAL -->
+    <div class="modal" id="vehicle-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-vehicle-name"></h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-vehicle-details"></div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn" onclick="bookVehicle()">Book Now</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SAMPLE VEHICLE DATA
+        const vehicles = [
+            { id: 1, name: 'Toyota Camry', type: 'Sedan', emoji: '🚗', price: 45, seats: 5, transmission: 'Auto', fuel: 'Hybrid', rating: 4.8, reviews: 124, description: 'Comfortable and efficient sedan perfect for daily commutes', badge: 'Popular' },
+            { id: 2, name: 'BMW X5', type: 'SUV', emoji: '🚙', price: 95, seats: 7, transmission: 'Auto', fuel: 'Diesel', rating: 4.9, reviews: 89, description: 'Luxury SUV with premium features and spacious interior', badge: 'Popular' },
+            { id: 3, name: 'Tesla Model 3', type: 'Sedan', emoji: '⚡', price: 75, seats: 5, transmission: 'Auto', fuel: 'Electric', rating: 4.7, reviews: 156, description: 'Cutting-edge electric vehicle with advanced technology' },
+            { id: 4, name: 'Porsche 911', type: 'Sports', emoji: '🏎️', price: 180, seats: 2, transmission: 'Manual', fuel: 'Petrol', rating: 5.0, reviews: 45, description: 'High-performance sports car for thrill seekers', badge: 'Sale' },
+            { id: 5, name: 'Mercedes S-Class', type: 'Luxury', emoji: '👑', price: 150, seats: 5, transmission: 'Auto', fuel: 'Petrol', rating: 4.9, reviews: 78, description: 'Ultimate luxury sedan with unmatched comfort' },
+            { id: 6, name: 'Honda CR-V', type: 'SUV', emoji: '🚙', price: 65, seats: 5, transmission: 'Auto', fuel: 'Petrol', rating: 4.6, reviews: 98, description: 'Reliable and spacious family SUV' },
+            { id: 7, name: 'Audi A4', type: 'Sedan', emoji: '🚗', price: 85, seats: 5, transmission: 'Auto', fuel: 'Petrol', rating: 4.8, reviews: 102, description: 'Premium sedan with sophisticated design' },
+            { id: 8, name: 'Range Rover', type: 'SUV', emoji: '🏔️', price: 140, seats: 7, transmission: 'Auto', fuel: 'Diesel', rating: 4.9, reviews: 67, description: 'Iconic luxury SUV for off-road adventures' },
+            { id: 9, name: 'Ferrari F8', type: 'Sports', emoji: '🔴', price: 250, seats: 2, transmission: 'Auto', fuel: 'Petrol', rating: 5.0, reviews: 32, description: 'Exotic sports car with breathtaking performance', badge: 'Popular' },
+            { id: 10, name: 'Toyota Hiace', type: 'Van', emoji: '🚌', price: 55, seats: 8, transmission: 'Auto', fuel: 'Diesel', rating: 4.5, reviews: 56, description: 'Spacious van perfect for group travels' },
+            { id: 11, name: 'Volvo XC90', type: 'SUV', emoji: '🚙', price: 120, seats: 7, transmission: 'Auto', fuel: 'Hybrid', rating: 4.8, reviews: 91, description: 'Safe and elegant premium SUV' },
+            { id: 12, name: 'Lamborghini Huracán', type: 'Sports', emoji: '🟡', price: 280, seats: 2, transmission: 'Auto', fuel: 'Petrol', rating: 5.0, reviews: 28, description: 'Ultimate supercar for extreme driving experiences' },
+        ];
+
+        let filteredVehicles = [...vehicles];
+        let currentPage = 1;
+        const vehiclesPerPage = 6;
+        let selectedVehicle = null;
+        let currentView = 'grid';
+
+        // RENDER VEHICLES
+        function renderVehicles() {
+            const grid = document.getElementById('vehicles-grid');
+            const start = (currentPage - 1) * vehiclesPerPage;
+            const end = start + vehiclesPerPage;
+            const vehiclesToShow = filteredVehicles.slice(start, end);
+
+            if (vehiclesToShow.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('empty-state').style.display = 'block';
+                document.getElementById('pagination').innerHTML = '';
+                document.getElementById('vehicle-count').textContent = '0';
+                return;
+            }
+
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('vehicle-count').textContent = filteredVehicles.length;
+
+            grid.innerHTML = vehiclesToShow.map(vehicle => `
+                <div class="vehicle-card" onclick="openVehicleModal(${vehicle.id})">
+                    <div class="vehicle-image">
+                        ${vehicle.emoji}
+                        ${vehicle.badge ? `<div class="vehicle-badge ${vehicle.badge.toLowerCase()}">${vehicle.badge}</div>` : ''}
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-header">
+                            <div class="vehicle-category">${vehicle.type}</div>
+                            <h3 class="vehicle-name">${vehicle.name}</h3>
+                            <div class="vehicle-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(${vehicle.reviews} reviews)</span>
+                            </div>
+                        </div>
+                        <p class="vehicle-description">${vehicle.description}</p>
+                        <div class="vehicle-specs">
+                            <div class="spec-item">
+                                <div class="spec-icon">👥</div>
+                                <div class="spec-label">Seats</div>
+                                <div class="spec-value">${vehicle.seats}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">⚙️</div>
+                                <div class="spec-label">Trans.</div>
+                                <div class="spec-value">${vehicle.transmission}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">⛽</div>
+                                <div class="spec-label">Fuel</div>
+                                <div class="spec-value">${vehicle.fuel}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">⭐</div>
+                                <div class="spec-label">Rating</div>
+                                <div class="spec-value">${vehicle.rating}</div>
+                            </div>
+                        </div>
+                        <div class="vehicle-footer">
+                            <div class="vehicle-price">
+                                <div class="price">$${vehicle.price}</div>
+                                <div class="price-period">per day</div>
+                            </div>
+                            <div class="vehicle-actions">
+                                <button class="btn" onclick="event.stopPropagation(); bookVehicleId(${vehicle.id})">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            renderPagination();
+        }
+
+        // RENDER PAGINATION
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredVehicles.length / vehiclesPerPage);
+
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            pagination.innerHTML = html;
+        }
+
+        // APPLY FILTERS
+        function applyFilters() {
+            currentPage = 1;
+            const categories = Array.from(document.querySelectorAll('.filter-section:nth-child(1) input:checked')).map(el => el.value);
+            const minPrice = parseInt(document.getElementById('min-price').value) || 0;
+            const maxPrice = parseInt(document.getElementById('max-price').value) || Infinity;
+            const transmissions = Array.from(document.querySelectorAll('.filter-section:nth-child(3) input:checked')).map(el => el.value);
+            const fuels = Array.from(document.querySelectorAll('.filter-section:nth-child(4) input:checked')).map(el => el.value);
+
+            filteredVehicles = vehicles.filter(v => {
+                const categoryMatch = categories.length === 0 || categories.includes(v.type);
+                const priceMatch = v.price >= minPrice && v.price <= maxPrice;
+                const transmissionMatch = transmissions.length === 0 || transmissions.includes(v.transmission);
+                const fuelMatch = fuels.length === 0 || fuels.includes(v.fuel);
+
+                return categoryMatch && priceMatch && transmissionMatch && fuelMatch;
+            });
+
+            renderVehicles();
+        }
+
+        // APPLY SORT
+        function applySort() {
+            const sortValue = document.getElementById('sort').value;
+
+            switch(sortValue) {
+                case 'price-low':
+                    filteredVehicles.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredVehicles.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    filteredVehicles.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-desc':
+                    filteredVehicles.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                default:
+                    filteredVehicles = [...vehicles];
+            }
+
+            currentPage = 1;
+            renderVehicles();
+        }
+
+        // TOGGLE VIEW
+        function toggleView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const grid = document.getElementById('vehicles-grid');
+            if (view === 'list') {
+                grid.classList.add('list-view');
+            } else {
+                grid.classList.remove('list-view');
+            }
+        }
+
+        // CLEAR FILTERS
+        function clearFilters() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            document.getElementById('min-price').value = '';
+            document.getElementById('max-price').value = '';
+            currentPage = 1;
+            filteredVehicles = [...vehicles];
+            renderVehicles();
+        }
+
+        // GO TO PAGE
+        function goToPage(page) {
+            currentPage = page;
+            renderVehicles();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // OPEN VEHICLE MODAL
+        function openVehicleModal(vehicleId) {
+            selectedVehicle = vehicles.find(v => v.id === vehicleId);
+            document.getElementById('modal-vehicle-name').textContent = selectedVehicle.name;
+            document.getElementById('modal-vehicle-details').innerHTML = `
+                <div style="display: grid; grid-template-columns: 200px 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem; margin-bottom: 1rem;">${selectedVehicle.emoji}</div>
+                        <div style="color: var(--accent); font-weight: 700;">${selectedVehicle.type}</div>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">${selectedVehicle.description}</p>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div style="background: rgba(255, 140, 0, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.3rem;">👥 Seats</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${selectedVehicle.seats}</div>
+                            </div>
+                            <div style="background: rgba(255, 140, 0, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.3rem;">⚙️ Transmission</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${selectedVehicle.transmission}</div>
+                            </div>
+                            <div style="background: rgba(255, 140, 0, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.3rem;">⛽ Fuel</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${selectedVehicle.fuel}</div>
+                            </div>
+                            <div style="background: rgba(255, 140, 0, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                                <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.3rem;">⭐ Rating</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${selectedVehicle.rating}/5.0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span>Price per day:</span>
+                        <span style="font-size: 2rem; font-weight: 700; color: var(--accent);">$${selectedVehicle.price}</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('vehicle-modal').classList.add('active');
+        }
+
+        // CLOSE MODAL
+        function closeModal() {
+            document.getElementById('vehicle-modal').classList.remove('active');
+        }
+
+        // BOOK VEHICLE
+        function bookVehicleId(vehicleId) {
+            openVehicleModal(vehicleId);
+        }
+
+        function bookVehicle() {
+            const message = document.createElement('div');
+            message.className = 'success-message';
+            message.textContent = `✓ ${selectedVehicle.name} added to booking! Proceeding to checkout...`;
+            document.body.appendChild(message);
+            setTimeout(() => {
+                message.remove();
+                closeModal();
+            }, 2000);
+        }
+
+        // CLOSE MODAL ON OUTSIDE CLICK
+        document.getElementById('vehicle-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'vehicle-modal') closeModal();
+        });
+
+        // INITIALIZE
+        renderVehicles();
+    </script>
+</body>
+</html>

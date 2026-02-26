@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Car - PrimeCar Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #ff8c00;
+            --accent-light: #ffa500;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --bg-dark: #000000;
+            --border: #333333;
+            --success: #ff8c00;
+            --warning: #ff6b6b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* ====== PAGE HEADER ====== */
+        .page-header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ====== MAIN LAYOUT ====== */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        /* ====== BOOKING FORM ====== */
+        .booking-form-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.95rem 1.2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .input-hint {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.4rem;
+        }
+
+        /* ====== DATETIME GROUP ====== */
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* ====== LOCATION AUTOCOMPLETE ====== */
+        .location-input-wrapper {
+            position: relative;
+        }
+
+        .location-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+        }
+
+        .location-suggestions.active {
+            display: block;
+        }
+
+        .location-suggestion {
+            padding: 0.8rem 1.2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .location-suggestion:hover {
+            background: rgba(255, 140, 0, 0.15);
+            color: var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        .location-suggestion:last-child {
+            border-bottom: none;
+        }
+
+        /* ====== SIDEBAR - BOOKING SUMMARY ====== */
+        .booking-summary {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 1rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .summary-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .summary-value.accent {
+            color: var(--accent);
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 1.5rem 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2) 0%, rgba(255, 165, 0, 0.1) 100%);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-total-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .summary-total-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .selected-vehicle {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .vehicle-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vehicle-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .vehicle-type {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .rental-duration {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .duration-days {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .duration-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ====== TABS ====== */
+        .form-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: space-between;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 140, 0, 0.2);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active,
+        .progress-step.completed {
+            background: var(--accent);
+        }
+
+        /* ====== VALIDATION ====== */
+        .form-group.error input,
+        .form-group.error select {
+            border-color: var(--warning);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .error-message {
+            color: var(--warning);
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--primary);
+            border-top: 2px solid var(--accent);
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 5rem;
+        }
+
+        /* ====== SUCCESS MESSAGE ====== */
+        .success-message {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            animation: slideInRight 0.4s ease;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ====== MODAL ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--primary);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid var(--border);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1024px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-summary {
+                position: static;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .datetime-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .booking-form-section,
+            .booking-summary {
+                padding: 1.5rem;
+            }
+
+            .form-tabs {
+                flex-wrap: wrap;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='car_rental.html'">PrimeCar</div>
+            <nav>
+                <a href="car_rental.html">Home</a>
+                <a href="vehicles_1.html">Vehicles</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html">Booking</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <h1 class="page-title">Complete Your Booking</h1>
+            <p class="page-subtitle">Provide your details to confirm your car rental reservation</p>
+        </section>
+
+        <!-- MAIN BOOKING SECTION -->
+        <div class="booking-container">
+            <!-- BOOKING FORM -->
+            <div class="booking-form-section">
+                <!-- PROGRESS BAR -->
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                </div>
+
+                <!-- FORM TABS -->
+                <div class="form-tabs">
+                    <button class="tab-btn active" onclick="switchTab(0)">Trip Details</button>
+                    <button class="tab-btn" onclick="switchTab(1)">Personal Info</button>
+                    <button class="tab-btn" onclick="switchTab(2)">Review</button>
+                </div>
+
+                <form id="booking-form" onsubmit="handleFormSubmit(event)">
+                    <!-- TAB 1: TRIP DETAILS -->
+                    <div class="tab-content active">
+                        <!-- PICKUP LOCATION -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">📍</span>
+                                Pickup Location
+                            </div>
+                            
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="pickup-location">Pickup Location *</label>
+                                    <div class="location-input-wrapper">
+                                        <input 
+                                            type="text" 
+                                            id="pickup-location" 
+                                            name="pickup-location" 
+                                            required 
+                                            placeholder="Enter pickup location"
+                                            oninput="showLocationSuggestions('pickup-location')"
+                                            onfocus="showLocationSuggestions('pickup-location')"
+                                        >
+                                        <div class="location-suggestions" id="pickup-suggestions">
+                                            <div class="location-suggestion" onclick="selectLocation('pickup-location', 'Prayagraj Railway Station')">
+                                                🚉 Prayagraj Railway Station
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('pickup-location', 'Prayagraj Airport')">
+                                                ✈️ Prayagraj Airport
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('pickup-location', 'Sangam Nagar, Prayagraj')">
+                                                🏙️ Sangam Nagar, Prayagraj
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('pickup-location', 'Downtown Prayagraj')">
+                                                🏢 Downtown Prayagraj
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('pickup-location', 'Hotel Area, Prayagraj')">
+                                                🏨 Hotel Area, Prayagraj
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-hint">Select from suggestions or enter a custom location</div>
+                                    <div class="error-message">Please select a valid pickup location</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PICKUP DATE & TIME -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">📅</span>
+                                Pickup Date & Time
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickup-date">Pickup Date *</label>
+                                    <input 
+                                        type="date" 
+                                        id="pickup-date" 
+                                        name="pickup-date" 
+                                        required
+                                        onchange="updateDuration(); updateReturnDate()"
+                                    >
+                                    <div class="error-message">Please select a pickup date</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pickup-time">Pickup Time *</label>
+                                    <input 
+                                        type="time" 
+                                        id="pickup-time" 
+                                        name="pickup-time" 
+                                        required
+                                        value="10:00"
+                                    >
+                                    <div class="error-message">Please select a pickup time</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RETURN DATE & TIME -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">🔄</span>
+                                Return Date & Time
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="return-date">Return Date *</label>
+                                    <input 
+                                        type="date" 
+                                        id="return-date" 
+                                        name="return-date" 
+                                        required
+                                        onchange="updateDuration()"
+                                    >
+                                    <div class="error-message">Return date must be after pickup date</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="return-time">Return Time *</label>
+                                    <input 
+                                        type="time" 
+                                        id="return-time" 
+                                        name="return-time" 
+                                        required
+                                        value="10:00"
+                                    >
+                                    <div class="error-message">Please select a return time</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RETURN LOCATION -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">📍</span>
+                                Return Location
+                            </div>
+                            
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="return-location">Return Location *</label>
+                                    <div class="location-input-wrapper">
+                                        <input 
+                                            type="text" 
+                                            id="return-location" 
+                                            name="return-location" 
+                                            required 
+                                            placeholder="Enter return location"
+                                            oninput="showLocationSuggestions('return-location')"
+                                            onfocus="showLocationSuggestions('return-location')"
+                                        >
+                                        <div class="location-suggestions" id="return-suggestions">
+                                            <div class="location-suggestion" onclick="selectLocation('return-location', 'Prayagraj Railway Station')">
+                                                🚉 Prayagraj Railway Station
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('return-location', 'Prayagraj Airport')">
+                                                ✈️ Prayagraj Airport
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('return-location', 'Sangam Nagar, Prayagraj')">
+                                                🏙️ Sangam Nagar, Prayagraj
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('return-location', 'Downtown Prayagraj')">
+                                                🏢 Downtown Prayagraj
+                                            </div>
+                                            <div class="location-suggestion" onclick="selectLocation('return-location', 'Hotel Area, Prayagraj')">
+                                                🏨 Hotel Area, Prayagraj
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="input-hint">Same as pickup location if not specified</div>
+                                    <div class="error-message">Please select a valid return location</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NAVIGATION BUTTONS -->
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" class="btn" onclick="switchTab(1)">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PERSONAL INFORMATION -->
+                    <div class="tab-content">
+                        <!-- CUSTOMER DETAILS -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">👤</span>
+                                Your Details
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <input 
+                                        type="text" 
+                                        id="first-name" 
+                                        name="first-name" 
+                                        required 
+                                        placeholder="John"
+                                    >
+                                    <div class="error-message">Please enter your first name</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <input 
+                                        type="text" 
+                                        id="last-name" 
+                                        name="last-name" 
+                                        required 
+                                        placeholder="Doe"
+                                    >
+                                    <div class="error-message">Please enter your last name</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        required 
+                                        placeholder="john@example.com"
+                                    >
+                                    <div class="error-message">Please enter a valid email</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input 
+                                        type="tel" 
+                                        id="phone" 
+                                        name="phone" 
+                                        required 
+                                        placeholder="+91 98765 43210"
+                                    >
+                                    <div class="error-message">Please enter a valid phone number</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NATIONALITY -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">🌍</span>
+                                Nationality & Identity
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nationality">Nationality *</label>
+                                    <select id="nationality" name="nationality" required onchange="updateSummary()">
+                                        <option value="">Select your nationality</option>
+                                        <option value="Indian">🇮🇳 Indian</option>
+                                        <option value="American">🇺🇸 American</option>
+                                        <option value="British">🇬🇧 British</option>
+                                        <option value="Canadian">🇨🇦 Canadian</option>
+                                        <option value="Australian">🇦🇺 Australian</option>
+                                        <option value="German">🇩🇪 German</option>
+                                        <option value="French">🇫🇷 French</option>
+                                        <option value="Japanese">🇯🇵 Japanese</option>
+                                        <option value="Singapore">🇸🇬 Singaporean</option>
+                                        <option value="UAE">🇦🇪 Emirati</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="error-message">Please select your nationality</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="license-number">Driver License Number *</label>
+                                    <input 
+                                        type="text" 
+                                        id="license-number" 
+                                        name="license-number" 
+                                        required 
+                                        placeholder="DL001234567890"
+                                    >
+                                    <div class="error-message">Please enter a valid driver license number</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="license-expiry">License Expiry Date *</label>
+                                    <input 
+                                        type="date" 
+                                        id="license-expiry" 
+                                        name="license-expiry" 
+                                        required
+                                    >
+                                    <div class="error-message">License must be valid for rental period</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="age">Age *</label>
+                                    <input 
+                                        type="number" 
+                                        id="age" 
+                                        name="age" 
+                                        required 
+                                        min="18" 
+                                        placeholder="25"
+                                        onchange="updateSummary()"
+                                    >
+                                    <div class="error-message">Must be 18 years or older</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="passport">Passport Number (Optional)</label>
+                                    <input 
+                                        type="text" 
+                                        id="passport" 
+                                        name="passport" 
+                                        placeholder="Enter passport number"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INSURANCE & ADD-ONS -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">🛡️</span>
+                                Insurance & Add-ons
+                            </div>
+
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="insurance">Insurance Coverage *</label>
+                                    <select id="insurance" name="insurance" required onchange="updateSummary()">
+                                        <option value="">Select insurance option</option>
+                                        <option value="basic">Basic Coverage (₹299/day)</option>
+                                        <option value="standard">Standard Coverage (₹599/day)</option>
+                                        <option value="premium">Premium Coverage (₹999/day)</option>
+                                    </select>
+                                    <div class="error-message">Please select an insurance option</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                    <input type="checkbox" id="gps" name="gps" onchange="updateSummary()">
+                                    <label for="gps" style="margin: 0; cursor: pointer;">GPS Device (+₹50/day)</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                    <input type="checkbox" id="wifi" name="wifi" onchange="updateSummary()">
+                                    <label for="wifi" style="margin: 0; cursor: pointer;">WiFi Hotspot (+₹30/day)</label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                    <input type="checkbox" id="child-seat" name="child-seat" onchange="updateSummary()">
+                                    <label for="child-seat" style="margin: 0; cursor: pointer;">Child Seat (+₹200)</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                    <input type="checkbox" id="delivery" name="delivery" onchange="updateSummary()">
+                                    <label for="delivery" style="margin: 0; cursor: pointer;">Airport Delivery (+₹300)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NAVIGATION BUTTONS -->
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" class="btn btn-secondary" style="width: auto; flex: 1;" onclick="switchTab(0)">← Back</button>
+                            <button type="button" class="btn" style="flex: 1;" onclick="switchTab(2)">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: REVIEW & CONFIRM -->
+                    <div class="tab-content">
+                        <div class="form-section">
+                            <div class="section-title">
+                                <span class="section-icon">✓</span>
+                                Review Your Booking
+                            </div>
+
+                            <div style="background: rgba(255, 140, 0, 0.1); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem; color: var(--accent);">Trip Details</h3>
+                                <div style="display: grid; gap: 0.8rem; font-size: 0.95rem;">
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Pickup Location:</span><strong id="review-pickup-loc">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Pickup Date & Time:</span><strong id="review-pickup-dt">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Return Location:</span><strong id="review-return-loc">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Return Date & Time:</span><strong id="review-return-dt">-</strong></div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255, 140, 0, 0.1); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem; color: var(--accent);">Personal Details</h3>
+                                <div style="display: grid; gap: 0.8rem; font-size: 0.95rem;">
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Name:</span><strong id="review-name">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Email:</span><strong id="review-email">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Phone:</span><strong id="review-phone">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Nationality:</span><strong id="review-nationality">-</strong></div>
+                                    <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-secondary);">Age:</span><strong id="review-age">-</strong></div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255, 140, 0, 0.1); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem;">
+                                <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <span>I agree to the <strong>terms and conditions</strong> and <strong>privacy policy</strong> *</span>
+                                </label>
+                                <div class="error-message" style="margin-top: 0.5rem;">You must agree to the terms</div>
+                            </div>
+
+                            <!-- NAVIGATION BUTTONS -->
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="button" class="btn btn-secondary" style="width: auto; flex: 1;" onclick="switchTab(1)">← Back</button>
+                                <button type="submit" class="btn" style="flex: 1;">Confirm Booking 🎉</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- BOOKING SUMMARY SIDEBAR -->
+            <div class="booking-summary" id="booking-summary">
+                <div class="summary-title">Booking Summary</div>
+
+                <div class="selected-vehicle" id="selected-vehicle" style="display: none;">
+                    <div class="vehicle-emoji" id="vehicle-emoji">🚗</div>
+                    <div class="vehicle-name" id="vehicle-name">Select a Vehicle</div>
+                    <div class="vehicle-type" id="vehicle-type">Vehicle Type</div>
+                </div>
+
+                <div class="rental-duration" id="rental-duration" style="display: none;">
+                    <div class="duration-days" id="duration-value">0</div>
+                    <div class="duration-label">Days</div>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Pickup Location:</span>
+                    <span class="summary-value" id="summary-pickup">-</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Pickup Date:</span>
+                    <span class="summary-value" id="summary-pickup-date">-</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Return Date:</span>
+                    <span class="summary-value" id="summary-return-date">-</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Daily Rate:</span>
+                    <span class="summary-value accent" id="summary-daily-rate">₹0</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Insurance:</span>
+                    <span class="summary-value" id="summary-insurance">-</span>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Add-ons:</span>
+                    <span class="summary-value" id="summary-addons">₹0</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <div class="summary-total-label">Total Amount</div>
+                    <div class="summary-total-price" id="summary-total">₹0</div>
+                </div>
+
+                <button type="button" class="btn" style="width: 100%; margin-top: 1rem;">View Booking Details</button>
+
+                <div style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    <p>💳 Secure payment protected by encryption</p>
+                    <p style="margin-top: 0.5rem;">🛡️ Best price guarantee</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 PrimeCar Rentals. Your Journey, Our Commitment.</p>
+        <p>Easy Booking • Transparent Pricing • Excellent Service</p>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">✅</div>
+                <h2 class="modal-title">Booking Confirmed!</h2>
+                <p class="modal-text">Your reservation has been successfully created</p>
+            </div>
+            <div style="background: rgba(255, 140, 0, 0.1); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Confirmation details have been sent to your email</p>
+                <div style="display: grid; gap: 0.8rem; font-size: 0.95rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-secondary);">Booking ID:</span>
+                        <strong id="booking-id">-</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-secondary);">Total Amount:</span>
+                        <strong id="final-total">-</strong>
+                    </div>
+                </div>
+            </div>
+            <button class="btn" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script>
+        // SAMPLE DATA
+        let bookingData = {
+            pickupLocation: '',
+            pickupDate: '',
+            pickupTime: '',
+            returnDate: '',
+            returnTime: '',
+            returnLocation: '',
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            nationality: '',
+            age: '',
+            licenseNumber: '',
+            licenseExpiry: '',
+            insurance: '',
+            addons: {
+                gps: false,
+                wifi: false,
+                childSeat: false,
+                delivery: false
+            }
+        };
+
+        const locations = [
+            'Prayagraj Railway Station',
+            'Prayagraj Airport',
+            'Sangam Nagar, Prayagraj',
+            'Downtown Prayagraj',
+            'Hotel Area, Prayagraj'
+        ];
+
+        // SET MIN DATE TO TODAY
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('pickup-date').setAttribute('min', today);
+            document.getElementById('return-date').setAttribute('min', today);
+            document.getElementById('license-expiry').setAttribute('min', today);
+        }
+
+        // LOCATION SUGGESTIONS
+        function showLocationSuggestions(inputId) {
+            const input = document.getElementById(inputId).value.toLowerCase();
+            const suggestionsId = inputId === 'pickup-location' ? 'pickup-suggestions' : 'return-suggestions';
+            const suggestions = document.getElementById(suggestionsId);
+
+            if (input.length > 0) {
+                suggestions.classList.add('active');
+            } else {
+                suggestions.classList.remove('active');
+            }
+        }
+
+        function selectLocation(inputId, location) {
+            document.getElementById(inputId).value = location;
+            const suggestionsId = inputId === 'pickup-location' ? 'pickup-suggestions' : 'return-suggestions';
+            document.getElementById(suggestionsId).classList.remove('active');
+            updateSummary();
+        }
+
+        // HIDE SUGGESTIONS ON CLICK OUTSIDE
+        document.addEventListener('click', function(event) {
+            const suggestions = document.querySelectorAll('.location-suggestions');
+            suggestions.forEach(s => {
+                if (!s.parentElement.contains(event.target) && event.target.className !== 'location-suggestion') {
+                    s.classList.remove('active');
+                }
+            });
+        });
+
+        // TAB SWITCHING
+        function switchTab(tabIndex) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            const progressSteps = document.querySelectorAll('.progress-step');
+
+            tabs.forEach((tab, index) => {
+                if (index === tabIndex) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            buttons.forEach((btn, index) => {
+                if (index === tabIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            progressSteps.forEach((step, index) => {
+                if (index < tabIndex) {
+                    step.classList.add('completed');
+                } else if (index === tabIndex) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateReview();
+        }
+
+        // UPDATE DURATION
+        function updateDuration() {
+            const pickupDate = new Date(document.getElementById('pickup-date').value);
+            const returnDate = new Date(document.getElementById('return-date').value);
+
+            if (pickupDate && returnDate && returnDate > pickupDate) {
+                const days = Math.ceil((returnDate - pickupDate) / (1000 * 60 * 60 * 24));
+                document.getElementById('duration-value').textContent = days;
+                document.getElementById('rental-duration').style.display = 'block';
+                updateSummary();
+            }
+        }
+
+        // AUTO UPDATE RETURN DATE (1 day after pickup)
+        function updateReturnDate() {
+            const pickupDate = new Date(document.getElementById('pickup-date').value);
+            if (pickupDate) {
+                const returnDate = new Date(pickupDate);
+                returnDate.setDate(returnDate.getDate() + 1);
+                const dateStr = returnDate.toISOString().split('T')[0];
+                document.getElementById('return-date').value = dateStr;
+                updateDuration();
+            }
+        }
+
+        // UPDATE SUMMARY
+        function updateSummary() {
+            const pickupLoc = document.getElementById('pickup-location').value || '-';
+            const pickupDate = document.getElementById('pickup-date').value || '-';
+            const returnDate = document.getElementById('return-date').value || '-';
+
+            document.getElementById('summary-pickup').textContent = pickupLoc;
+            document.getElementById('summary-pickup-date').textContent = formatDate(pickupDate);
+            document.getElementById('summary-return-date').textContent = formatDate(returnDate);
+
+            // Calculate total
+            calculateTotal();
+        }
+
+        // FORMAT DATE
+        function formatDate(dateStr) {
+            if (!dateStr || dateStr === '-') return '-';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // CALCULATE TOTAL
+        function calculateTotal() {
+            const pickupDate = new Date(document.getElementById('pickup-date').value);
+            const returnDate = new Date(document.getElementById('return-date').value);
+            const insurance = document.getElementById('insurance').value;
+            const gps = document.getElementById('gps').checked;
+            const wifi = document.getElementById('wifi').checked;
+            const childSeat = document.getElementById('child-seat').checked;
+            const delivery = document.getElementById('delivery').checked;
+
+            if (!pickupDate || !returnDate || !insurance) {
+                document.getElementById('summary-total').textContent = '₹0';
+                return;
+            }
+
+            const days = Math.ceil((returnDate - pickupDate) / (1000 * 60 * 60 * 24));
+            let dailyRate = 2000; // Default rate
+            let insuranceRate = 0;
+            let addonsTotal = 0;
+
+            // Insurance calculation
+            if (insurance === 'basic') insuranceRate = 299;
+            if (insurance === 'standard') insuranceRate = 599;
+            if (insurance === 'premium') insuranceRate = 999;
+
+            // Add-ons calculation
+            if (gps) addonsTotal += 50 * days;
+            if (wifi) addonsTotal += 30 * days;
+            if (childSeat) addonsTotal += 200;
+            if (delivery) addonsTotal += 300;
+
+            const total = (dailyRate * days) + (insuranceRate * days) + addonsTotal;
+
+            document.getElementById('summary-daily-rate').textContent = '₹' + dailyRate;
+            document.getElementById('summary-insurance').textContent = '₹' + (insuranceRate * days);
+            document.getElementById('summary-addons').textContent = '₹' + addonsTotal;
+            document.getElementById('summary-total').textContent = '₹' + total.toLocaleString();
+        }
+
+        // UPDATE REVIEW
+        function updateReview() {
+            const firstName = document.getElementById('first-name').value || '-';
+            const lastName = document.getElementById('last-name').value || '-';
+            const email = document.getElementById('email').value || '-';
+            const phone = document.getElementById('phone').value || '-';
+            const nationality = document.getElementById('nationality').value || '-';
+            const age = document.getElementById('age').value || '-';
+            const pickupLoc = document.getElementById('pickup-location').value || '-';
+            const pickupDate = document.getElementById('pickup-date').value || '-';
+            const pickupTime = document.getElementById('pickup-time').value || '-';
+            const returnLoc = document.getElementById('return-location').value || '-';
+            const returnDate = document.getElementById('return-date').value || '-';
+            const returnTime = document.getElementById('return-time').value || '-';
+
+            document.getElementById('review-name').textContent = firstName + ' ' + lastName;
+            document.getElementById('review-email').textContent = email;
+            document.getElementById('review-phone').textContent = phone;
+            document.getElementById('review-nationality').textContent = nationality;
+            document.getElementById('review-age').textContent = age;
+            document.getElementById('review-pickup-loc').textContent = pickupLoc;
+            document.getElementById('review-pickup-dt').textContent = formatDate(pickupDate) + ' ' + pickupTime;
+            document.getElementById('review-return-loc').textContent = returnLoc;
+            document.getElementById('review-return-dt').textContent = formatDate(returnDate) + ' ' + returnTime;
+        }
+
+        // FORM SUBMISSION
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            if (!validateForm()) return;
+
+            const formData = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                nationality: document.getElementById('nationality').value,
+                age: document.getElementById('age').value,
+                licenseNumber: document.getElementById('license-number').value,
+                pickupLocation: document.getElementById('pickup-location').value,
+                pickupDate: document.getElementById('pickup-date').value,
+                pickupTime: document.getElementById('pickup-time').value,
+                returnLocation: document.getElementById('return-location').value,
+                returnDate: document.getElementById('return-date').value,
+                returnTime: document.getElementById('return-time').value,
+                insurance: document.getElementById('insurance').value,
+                addons: {
+                    gps: document.getElementById('gps').checked,
+                    wifi: document.getElementById('wifi').checked,
+                    childSeat: document.getElementById('child-seat').checked,
+                    delivery: document.getElementById('delivery').checked
+                }
+            };
+
+            console.log('Booking Data:', formData);
+
+            // Show success modal
+            const bookingId = 'PRC' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            const totalAmount = document.getElementById('summary-total').textContent;
+            
+            document.getElementById('booking-id').textContent = bookingId;
+            document.getElementById('final-total').textContent = totalAmount;
+            document.getElementById('success-modal').classList.add('active');
+        }
+
+        // VALIDATE FORM
+        function validateForm() {
+            const requiredFields = [
+                'pickup-location',
+                'pickup-date',
+                'pickup-time',
+                'return-date',
+                'return-time',
+                'return-location',
+                'first-name',
+                'last-name',
+                'email',
+                'phone',
+                'nationality',
+                'license-number',
+                'license-expiry',
+                'age',
+                'insurance',
+                'terms'
+            ];
+
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field) return;
+
+                const isEmpty = field.type === 'checkbox' ? !field.checked : !field.value;
+                const formGroup = field.closest('.form-group') || field.closest('div[style*="display: flex"]').closest('div');
+
+                if (isEmpty) {
+                    isValid = false;
+                    if (formGroup) formGroup.classList.add('error');
+                } else {
+                    if (formGroup) formGroup.classList.remove('error');
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields');
+            }
+
+            return isValid;
+        }
+
+        // CLOSE SUCCESS MODAL
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.remove('active');
+            document.getElementById('booking-form').reset();
+            switchTab(0);
+            setMinDate();
+        }
+
+        // INITIALIZE
+        setMinDate();
+        updateSummary();
+    </script>
+</body>
+</html>

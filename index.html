@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeCar Rental - Welcome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333333;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #cccccc;
+            margin-bottom: 3rem;
+        }
+
+        .status {
+            background: rgba(0, 200, 100, 0.2);
+            border: 1px solid rgba(0, 200, 100, 0.5);
+            color: #00c864;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .pages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .page-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .page-link:hover {
+            transform: translateY(-8px);
+            border-color: #ff8c00;
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.2);
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .page-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-desc {
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        .info {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid #ff8c00;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .info h3 {
+            color: #ff8c00;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .info li {
+            margin-bottom: 0.5rem;
+            color: #cccccc;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info li::before {
+            content: '✓';
+            color: #ff8c00;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #ff8c00;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            color: #cccccc;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333333;
+            color: #cccccc;
+        }
+
+        .server-info {
+            background: rgba(0, 150, 200, 0.1);
+            border: 1px solid rgba(0, 150, 200, 0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .pages {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 PrimeCar Rental</h1>
+        <p class="subtitle">Premium Car Rental System</p>
+
+        <div class="status">
+            ✅ Server is Running Successfully
+        </div>
+
+        <div class="server-info">
+            🌐 <strong>Localhost Server Active:</strong> http://localhost:8000
+        </div>
+
+        <h2 style="margin-bottom: 2rem; color: #cccccc;">Choose a Page to Explore</h2>
+
+        <div class="pages">
+            <a href="car_rental.html" class="page-link">
+                <div class="page-icon">🏠</div>
+                <div class="page-name">Homepage</div>
+                <div class="page-desc">Home & Featured Vehicles</div>
+            </a>
+
+            <a href="vehicles_1.html" class="page-link">
+                <div class="page-icon">🚗</div>
+                <div class="page-name">Vehicles</div>
+                <div class="page-desc">Browse & Filter Cars</div>
+            </a>
+
+            <a href="about1.html" class="page-link">
+                <div class="page-icon">ℹ️</div>
+                <div class="page-name">About Us</div>
+                <div class="page-desc">Company Information</div>
+            </a>
+
+            <a href="contact.html" class="page-link">
+                <div class="page-icon">📞</div>
+                <div class="page-name">Contact</div>
+                <div class="page-desc">Get in Touch & Support</div>
+            </a>
+
+            <a href="booking.html" class="page-link">
+                <div class="page-icon">📅</div>
+                <div class="page-name">Booking</div>
+                <div class="page-desc">Reserve Your Car</div>
+            </a>
+        </div>
+
+        <div class="info">
+            <h3>📋 Website Features</h3>
+            <ul>
+                <li>Browse & filter a large collection of vehicles</li>
+                <li>Advanced search with multiple filter options</li>
+                <li>Complete booking system with real-time pricing</li>
+                <li>Responsive design for mobile & desktop</li>
+                <li>Live chat support integration</li>
+                <li>Multiple contact methods & location info</li>
+                <li>Secure booking process with validation</li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem;">✨ Premium Features</h3>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-name">Beautiful Design</div>
+                    <div class="feature-desc">Modern black & orange theme</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-name">Fast Performance</div>
+                    <div class="feature-desc">Optimized for speed</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-name">Fully Responsive</div>
+                    <div class="feature-desc">Works on all devices</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-name">Secure Forms</div>
+                    <div class="feature-desc">Client-side validation</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-name">Multi-language Ready</div>
+                    <div class="feature-desc">Extensible architecture</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-name">Real-time Pricing</div>
+                    <div class="feature-desc">Instant cost calculation</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 PrimeCar Rentals. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                🌐 <strong>Server:</strong> http://localhost:8000 | 
+                📁 <strong>Local Development</strong>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

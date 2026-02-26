@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - PrimeCar Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #ff8c00;
+            --accent-light: #ffa500;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --bg-dark: #000000;
+            --border: #333333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== CONTAINER ====== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* ====== SECTION ====== */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* ====== BRAND STORY ====== */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-content {
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .story-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .story-image {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .story-highlight {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .story-highlight strong {
+            color: var(--accent);
+        }
+
+        /* ====== VALUES SECTION ====== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .value-card:nth-child(1) { animation-delay: 0.1s; }
+        .value-card:nth-child(2) { animation-delay: 0.2s; }
+        .value-card:nth-child(3) { animation-delay: 0.3s; }
+        .value-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.2);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--accent);
+        }
+
+        .value-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ====== MISSION & VISION ====== */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.08) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 2px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 15px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .mission-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .mission-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* ====== EXPERIENCE SECTION ====== */
+        .experience-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 140, 0, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            animation: fadeInLeft 0.6s ease backwards;
+        }
+
+        .experience-item:nth-child(1) { animation-delay: 0.1s; }
+        .experience-item:nth-child(2) { animation-delay: 0.2s; }
+        .experience-item:nth-child(3) { animation-delay: 0.3s; }
+        .experience-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .experience-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .experience-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--accent);
+        }
+
+        .experience-text p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .experience-stats {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat {
+            margin-bottom: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* ====== FOUNDERS SECTION ====== */
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .founder-card {
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .founder-card:nth-child(1) { animation-delay: 0.1s; }
+        .founder-card:nth-child(2) { animation-delay: 0.2s; }
+        .founder-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .founder-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: all 0.4s ease;
+        }
+
+        .founder-card:hover .founder-image {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.3);
+        }
+
+        .founder-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            color: var(--accent);
+        }
+
+        .founder-title {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .founder-bio {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .founder-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ====== STATS SECTION ====== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.08) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .stat-box:nth-child(1) { animation-delay: 0.1s; }
+        .stat-box:nth-child(2) { animation-delay: 0.2s; }
+        .stat-box:nth-child(3) { animation-delay: 0.3s; }
+        .stat-box:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-box-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* ====== CTA SECTION ====== */
+        .cta {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border: 2px solid var(--border);
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 140, 0, 0.4);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--primary);
+            border-top: 2px solid var(--accent);
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 3rem;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1024px) {
+            .story-grid,
+            .mission-grid,
+            .experience-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .founder-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            .founder-name {
+                font-size: 1.4rem;
+            }
+
+            .cta {
+                padding: 2rem 1.5rem;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .value-card:hover {
+            animation: pulse 1s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='car_rental.html'">PrimeCar</div>
+            <nav>
+                <a href="car_rental.html">Home</a>
+                <a href="vehicles_1.html">Vehicles</a>
+                <a href="about1.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero" id="about">
+            <h1>About PrimeCar</h1>
+            <p>Revolutionizing vehicle rentals with premium service, innovative technology, and customer-first values. Your trusted partner for every journey.</p>
+        </section>
+
+        <!-- BRAND STORY -->
+        <section>
+            <h2 class="section-title">Our Brand Story</h2>
+            <p class="section-subtitle">From Vision to Reality</p>
+            <div class="story-grid">
+                <div class="story-content">
+                    <p>PrimeCar was founded with a simple yet powerful vision: to transform the car rental industry by making premium vehicles accessible, affordable, and hassle-free for everyone. What started as a small venture has grown into a trusted name in vehicle rentals across the region.</p>
+                    <p>Our journey began when our founders realized the gaps in the traditional rental market. Customers wanted quality, transparency, and exceptional service. We built PrimeCar to fill these gaps, combining cutting-edge technology with human touch to create an unparalleled rental experience.</p>
+                    <p>Today, we pride ourselves on maintaining the highest standards of vehicle maintenance, customer service, and operational excellence. Every vehicle in our fleet is meticulously inspected and maintained to ensure your safety and comfort.</p>
+                    <div class="story-highlight">
+                        <strong>Our Commitment:</strong> We believe in building long-term relationships with our customers, not just transactions. Your satisfaction is our success, and we continuously innovate to exceed your expectations.
+                    </div>
+                </div>
+                <div class="story-image">🚗✨</div>
+            </div>
+        </section>
+
+        <!-- COMPANY VALUES -->
+        <section>
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">What drives us every day</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <div class="value-title">Excellence</div>
+                    <div class="value-description">We pursue excellence in every aspect of our business, from fleet quality to customer service, setting industry benchmarks.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <div class="value-title">Integrity</div>
+                    <div class="value-description">We operate with complete transparency and honesty, building trust through consistent and ethical practices.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <div class="value-title">Innovation</div>
+                    <div class="value-description">We embrace technology and new ideas to continuously improve our services and stay ahead of market trends.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <div class="value-title">Customer Focus</div>
+                    <div class="value-description">Our customers are at the heart of everything we do. Their satisfaction and feedback guide our decision-making.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION & VISION -->
+        <section>
+            <h2 class="section-title">Mission & Vision</h2>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To provide accessible, reliable, and premium vehicle rental services that empower customers to explore the world with confidence, comfort, and convenience. We are committed to delivering exceptional value through quality vehicles, transparent pricing, and outstanding customer service.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🌟 Our Vision</h3>
+                    <p>To become the most trusted and innovative vehicle rental platform globally, setting new standards for customer experience, sustainability, and operational excellence. We envision a future where renting a premium vehicle is as simple as booking a ride.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & STATISTICS -->
+        <section>
+            <h2 class="section-title">Our Experience</h2>
+            <p class="section-subtitle">Proven Track Record of Excellence</p>
+            <div class="experience-content">
+                <div>
+                    <ul class="experience-list">
+                        <li class="experience-item">
+                            <div class="experience-icon">🏆</div>
+                            <div class="experience-text">
+                                <h4>Industry Leadership</h4>
+                                <p>Over 5 years of excellence in the vehicle rental industry with consistent growth and innovation.</p>
+                            </div>
+                        </li>
+                        <li class="experience-item">
+                            <div class="experience-icon">🚗</div>
+                            <div class="experience-text">
+                                <h4>Premium Fleet</h4>
+                                <p>Carefully curated collection of 500+ meticulously maintained vehicles across all segments.</p>
+                            </div>
+                        </li>
+                        <li class="experience-item">
+                            <div class="experience-icon">👥</div>
+                            <div class="experience-text">
+                                <h4>Customer Satisfaction</h4>
+                                <p>98% customer satisfaction rate with thousands of happy customers served annually.</p>
+                            </div>
+                        </li>
+                        <li class="experience-item">
+                            <div class="experience-icon">🌍</div>
+                            <div class="experience-text">
+                                <h4>Global Reach</h4>
+                                <p>Operations across 15+ cities with plans to expand internationally in the coming year.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="experience-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Premium Vehicles</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Cities Covered</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section>
+            <h2 class="section-title">By The Numbers</h2>
+            <p class="section-subtitle">Our Impact at a Glance</p>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-box-number">5+</div>
+                    <div class="stat-box-label">Years in Business</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-number">1M+</div>
+                    <div class="stat-box-label">Miles Traveled</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-number">24/7</div>
+                    <div class="stat-box-label">Customer Support</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-number">100%</div>
+                    <div class="stat-box-label">Insured Vehicles</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUNDERS SECTION -->
+        <section>
+            <h2 class="section-title">Meet Our Founders</h2>
+            <p class="section-subtitle">Visionary Leaders Behind PrimeCar</p>
+            <div class="founders-grid">
+                <!-- Founder 1: Shahnawaz Hussan -->
+                <div class="founder-card">
+                    <div class="founder-image">👨‍💼</div>
+                    <div class="founder-name">Shahnawaz Hussan</div>
+                    <div class="founder-title">Co-Founder & CEO</div>
+                    <div class="founder-bio">Visionary entrepreneur with 8+ years of experience in the automotive and mobility sector. Shahnawaz leads PrimeCar's strategic direction and ensures operational excellence across all divisions. His passion for customer-centric innovation drives the company's growth.</div>
+                    <div class="founder-socials">
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Email">✉</a>
+                    </div>
+                </div>
+
+                <!-- Founder 2: Shivam Singh -->
+                <div class="founder-card">
+                    <div class="founder-image">👨‍💼</div>
+                    <div class="founder-name">Shivam Singh</div>
+                    <div class="founder-title">Co-Founder & COO</div>
+                    <div class="founder-bio">Operations maestro with deep expertise in fleet management and logistics. Shivam oversees vehicle maintenance, supply chain optimization, and ensures every rental experience meets PrimeCar's quality standards. His operational acumen is key to our success.</div>
+                    <div class="founder-socials">
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Email">✉</a>
+                    </div>
+                </div>
+
+                <!-- Founder 3: Ritik Vishwakarma -->
+                <div class="founder-card">
+                    <div class="founder-image">👨‍💼</div>
+                    <div class="founder-name">Ritik Vishwakarma</div>
+                    <div class="founder-title">Co-Founder & CTO</div>
+                    <div class="founder-bio">Tech innovator and software architect with 7+ years in building scalable digital platforms. Ritik spearheads PrimeCar's technology infrastructure, mobile app development, and AI-driven customer experience enhancements. His vision shapes our digital future.</div>
+                    <div class="founder-socials">
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Email">✉</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta">
+            <h2>Ready to Experience Premium Rentals?</h2>
+            <p>Join thousands of satisfied customers who have experienced the PrimeCar difference. Book your premium vehicle today and start your journey with us.</p>
+            <button class="btn" onclick="window.location.href='vehicles.html'">Explore Our Fleet</button>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 PrimeCar Rentals. Transforming the future of vehicle rentals.</p>
+        <p>Excellence • Innovation • Customer Focus</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .founder-card, .stat-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
